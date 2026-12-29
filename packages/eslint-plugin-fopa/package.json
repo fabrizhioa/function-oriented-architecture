@@ -1,0 +1,37 @@
+{
+  "name": "eslint-plugin-fopa",
+  "version": "1.0.0",
+  "description": "ESLint 9 plugin enforcing Function-Oriented Programming Architecture (no classes, no this, feature isolation).",
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "default": "./src/index.js"
+    }
+  },
+  "files": [
+    "src",
+    "README.md"
+  ],
+  "peerDependencies": {
+    "eslint": ">=9.0.0"
+  },
+  "keywords": [
+    "eslint",
+    "eslint-plugin",
+    "fopa",
+    "functional-programming",
+    "architecture",
+    "no-classes"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/fabrizhioa/function-oriented-architecture.git",
+    "directory": "packages/eslint-plugin-fopa"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "bun test"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "name": "fopa-cli",
+  "version": "1.0.0",
+  "description": "CLI for Function-Oriented Programming Architecture: scaffold features, install AI-Native rules, and audit codebases.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "fopa": "./src/bin.ts"
+  },
+  "exports": {
+    ".": {
+      "types": "./src/cli.ts",
+      "default": "./src/cli.ts"
+    }
+  },
+  "files": [
+    "src",
+    "README.md"
+  ],
+  "keywords": [
+    "fopa",
+    "cli",
+    "scaffolding",
+    "typescript",
+    "architecture",
+    "ai-rules"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/fabrizhioa/function-oriented-architecture.git",
+    "directory": "packages/fopa-cli"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "bun test"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "@fopa-examples/hono-bun-sqlite",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "bun --watch src/server.ts",
+    "start": "bun src/server.ts",
+    "test": "bun test",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "fopa": "workspace:*",
+    "hono": "^4.7.0",
+    "zod": "^3.24.0"
+  }
+}

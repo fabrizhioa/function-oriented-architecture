@@ -1,137 +1,137 @@
-# 🚀 FOPA - Function-Oriented Programming Architecture
+# FOPA — Function-Oriented Programming Architecture
 
-**The architectural standard for the modern web: No classes, no `this`, no hidden state.**
+**The pragmatic TypeScript architecture for Serverless, Edge, React Server Actions, and AI coding agents: Zero classes, zero `this`, zero mocks.**
 
-FOPA (*Function-Oriented Programming Architecture*) is a paradigm shift in how we build Full-Stack JavaScript and TypeScript applications. It moves away from the legacy Object-Oriented Programming (OOP) model and embraces a pure, pragmatic functional approach tailored for modern runtimes like Serverless, Edge, and React Server Actions.
+[![CI](https://github.com/fabrizhioa/function-oriented-architecture/actions/workflows/ci.yml/badge.svg)](https://github.com/fabrizhioa/function-oriented-architecture/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](./LICENSE)
+[![Runtime: Bun](https://img.shields.io/badge/Runtime-Bun-black.svg)](https://bun.sh)
 
----
-
-## ⚠️ The Problem: The OOP Illusion in JS
-For years, developers have forced Object-Oriented patterns into Node.js and web environments, leading to:
-- **The `this` trap:** Unpredictable context binding and chaotic execution.
-- **Hidden State:** Variables mutating silently inside monolithic class instances.
-- **Serverless Inefficiency:** Heavy class instantiations that increase memory usage and Cold Start times in environments like AWS Lambda or Vercel.
-- **Frontend/Backend Disconnect:** Building UI with functional React Hooks while forcing the backend to use legacy Class-based services.
-
-## 💡 The Solution: FOPA
-FOPA completely eliminates classes and hidden state. It relies strictly on **functions and closures** to create scalable, predictable, and cloud-native applications. 
+> [Leer en Español (README.es.md)](./README.es.md)
 
 ---
 
-## 🏛️ The 3 Core Principles
+## Why FOPA?
 
-### 1. State is a Function (or its byproduct)
-Inspired by the React Hooks philosophy (`useState`), state in FOPA is never trapped inside a class property or mutated directly. Accessing or modifying state (whether in memory or a database) is strictly a functional instruction. If it is not a function or the result of one, it is not FOPA.
+For years, JavaScript and TypeScript backends forced legacy OOP patterns (`class`, `this`, decorators, heavy DI containers) into a language whose superpower is **first-class functions and closures**.
 
-### 2. Closure Injection (Zero `this`)
-When dependencies are needed (e.g., a database client), FOPA uses Function Factories (Closures). The parent function receives the dependency and returns the operational child functions. There are no constructors. The `class` and `this` keywords are strictly forbidden.
+FOPA replaces OOP ceremony with a clean, **lint-enforced** standard built on 4 pillars:
 
-### 3. Explicit Data Flow (Data-Driven)
-Data flows transparently: arguments go in, transformed data comes out. Complex, persistent state lives entirely outside the application layer (in PostgreSQL, Redis, or the URL). The codebase acts purely as a stateless transformation pipeline.
+1. **Closure Injection (Zero `class`, Zero `this`):** Dependencies are passed as plain function arguments — no constructors, no DI containers, no reflection.
+2. **Explicit `Result<T, E>` Errors:** Expected domain failures are typed return values (`ok` / `err`), never hidden `throw` statements.
+3. **Feature-Based Isolation:** Each domain lives in `src/features/<name>/` and exposes a single public `index.ts`.
+4. **Zero-Mock Testing & AI-Native Structure:** Unit tests pass plain in-memory fakes directly into factories — and AI coding agents (`AGENTS.md`, `CLAUDE.md`, Cursor rules) generate compliant code on the first try.
 
 ---
 
-## 🥊 Code Comparison: OOP vs FOPA
+## OOP vs FOPA
 
-### ❌ The Legacy Way (OOP)
-```typescript
-// Tightly coupled, relies on 'this', requires instantiation
+### ❌ Legacy OOP
+```ts
 export class SubscriptionManager {
-  private db: PrismaClient;
+  constructor(private db: PrismaClient) {}
 
-  constructor(prisma: PrismaClient) {
-    this.db = prisma; // State is trapped inside the instance
-  }
-
-  async extendSubscription(userId: string, newDate: Date) {
-    return await this.db.user.update({
-      where: { id: userId },
-      data: { expiration_date: newDate },
-    });
+  async extend(userId: string, days: number) {
+    if (days <= 0) throw new Error("Invalid days"); // Invisible to TypeScript
+    return this.db.subscription.update({ ... });    // Fragile `this` binding
   }
 }
-
-// Forced execution:
-const manager = new SubscriptionManager(new PrismaClient());
-await manager.extendSubscription('123', new Date());
 ```
 
-### ✅ The FOPA Way
-```typescript
-// Clean, modular, encapsulated by closures, ready to export
-export const createSubscriptionActions = (db: PrismaClient) => {
-  
-  // 'db' lives in the lexical scope (closure), no 'this' required
-  const extendSubscription = async (userId: string, newDate: Date) => {
-    return await db.user.update({
-      where: { id: userId },
-      data: { expiration_date: newDate },
-    });
+### ✅ FOPA
+```ts
+import { createDomainError, err, ok, type Result } from "fopa";
+
+export const createSubscriptionActions = (deps: SubscriptionDeps) => {
+  const extend = (userId: string, days: number): Result<Subscription, SubscriptionError> => {
+    if (days <= 0) {
+      return err(createDomainError("INVALID_DAYS", "Days must be positive"));
+    }
+    const updated = deps.repo.extend(userId, days);
+    return ok(updated);
   };
 
-  // Return only the behavior
-  return { extendSubscription };
+  return Object.freeze({ extend });
 };
-
-// Pure injection and destructuring:
-const { extendSubscription } = createSubscriptionActions(new PrismaClient());
-await extendSubscription('123', new Date());
 ```
 
 ---
 
-## 📂 Architecture Schema
+## Quick Start (Runs in < 2 Seconds)
 
-FOPA ditches the traditional MVC structure in favor of Feature-Based isolation. 
+Clone this repository and run the entire monorepo — core library, ESLint plugin, CLI, and the **Hono + Bun SQLite** reference app with 3 domain features (`users`, `subscriptions`, `billing`):
 
-```text
-fopa-architecture/
-├── 📂 src/
-│   ├── 📂 app/                  # Frontend Layer (UI). Only consumes functions.
-│   │
-│   ├── 📂 features/             # 🧠 The Core. Grouped by domain.
-│   │   ├── 📂 subscriptions/
-│   │   │   ├── 📄 actions.ts    # Next.js Server Actions (Callable endpoints)
-│   │   │   ├── 📄 factory.ts    # Closures: Dependency injection and logic
-│   │   │   └── 📄 types.ts      # Pure data structures (Interfaces)
-│   │
-│   ├── 📂 core/                 # Infrastructure & External State
-│   │   ├── 📄 db.ts             # Prisma / SQL instances
-│   │   └── 📄 cache.ts          # External memory (Redis)
-│   │
-│   └── 📂 shared/               # Pure utility functions (Math, formatting)
-│       └── 📄 utils.ts
-```
-
----
-
-## 🛠️ Step-by-Step Guide
-
-### 1. Clone the Boilerplate
 ```bash
-git clone https://github.com/your-username/fopa-architecture.git
-cd fopa-architecture
+git clone https://github.com/fabrizhioa/function-oriented-architecture.git
+cd function-oriented-architecture
+bun install
+bun test
+bun run lint
+bun run typecheck
 ```
 
-### 2. Install Dependencies
+Run the reference HTTP API locally:
+
 ```bash
-npm install
+bun run dev:example
 ```
 
-### 3. Build your first Feature
-1. Define your data structures in `types.ts`.
-2. Create your logic inside a closure in `factory.ts`.
-3. Inject your database from `core/db.ts` into your factory inside `actions.ts`.
-4. Export the resulting function and consume it directly in your React components.
+---
+
+## What's Inside This Monorepo
+
+| Path | Description |
+|---|---|
+| [`packages/fopa`](./packages/fopa) | Zero-dependency core primitives: `Result<T, E>`, `ok`, `err`, `map`, `flatMap`, `match`, `tryAsync`, `createDomainError`. |
+| [`packages/eslint-plugin-fopa`](./packages/eslint-plugin-fopa) | ESLint 9 flat-config plugin enforcing `fopa/no-classes`, `fopa/no-this`, and `fopa/no-cross-feature-imports`. |
+| [`packages/fopa-cli`](./packages/fopa-cli) | CLI to scaffold features (`fopa add feature billing`), install AI rules (`fopa init --ai`), and audit codebases (`fopa doctor`). |
+| [`ai-rules/`](./ai-rules) | Ready-to-use AI-Native rules: `AGENTS.md`, `CLAUDE.md`, Cursor `.mdc`, and `SKILL.md`. |
+| [`examples/hono-bun-sqlite`](./examples/hono-bun-sqlite) | Full runnable app (Bun + Hono + Zod + `bun:sqlite`) with `users`, `subscriptions`, `billing`, transactions, and zero-mock tests. |
 
 ---
 
-## 📚 References & Inspiration
-This architecture is the natural evolution and unification of several battle-tested concepts:
-*   **Data-Oriented Design (DOD):** Separating data structures from logic execution.
-*   **The Module Pattern:** Douglas Crockford's approach to JavaScript privacy using closures.
-*   **Functional Core, Imperative Shell:** Keeping the core logic pure and pushing side-effects to the boundaries.
-*   **React Hooks:** The paradigm shift that proved state management doesn't require classes.
+## CLI Usage
+
+```bash
+# Scaffold FOPA directories + AI coding agent rules (AGENTS.md, CLAUDE.md, Cursor)
+bun run fopa init --ai
+
+# Generate a new domain feature (types.ts, factory.ts, index.ts, factory.test.ts)
+bun run fopa add feature invoices
+
+# Audit any directory for forbidden `class` or `this` usage
+bun run fopa doctor examples/hono-bun-sqlite/src
+```
 
 ---
-*Join the function-oriented resistance. Zero classes. Zero `this`. Just code that works.*
+
+## Enforce FOPA with ESLint 9
+
+```js
+// eslint.config.mjs
+import fopa from "eslint-plugin-fopa";
+
+export default [
+  fopa.configs.recommended,
+];
+```
+
+Rules enabled by default:
+- `fopa/no-classes` — blocks `class` declarations and expressions
+- `fopa/no-this` — blocks `this` expressions
+- `fopa/no-cross-feature-imports` — blocks importing internal files from another feature
+
+---
+
+## Deep-Dive Documentation
+
+- [Error Handling (`Result<T, E>`)](./docs/error-handling.md)
+- [Zero-Mock Testing](./docs/testing.md)
+- [Cross-Feature Transactions](./docs/transactions.md)
+- [FOPA vs OOP / NestJS / Clean Architecture](./docs/fopa-vs-oop.md)
+- [AI-Native Architecture & Agent Rules](./docs/ai-native.md)
+
+---
+
+## License
+
+MIT © [Fabrizhio Al Chariti](https://github.com/fabrizhioa)

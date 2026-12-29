@@ -1,0 +1,35 @@
+{
+  "name": "fopa",
+  "version": "1.0.0",
+  "description": "Zero-dependency core primitives for Function-Oriented Programming Architecture (Result, DomainError, functional pipelines).",
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    }
+  },
+  "files": [
+    "src",
+    "README.md"
+  ],
+  "keywords": [
+    "fopa",
+    "functional-programming",
+    "architecture",
+    "result",
+    "typescript",
+    "no-classes",
+    "closure-injection"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/fabrizhioa/function-oriented-architecture.git",
+    "directory": "packages/fopa"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "bun test"
+  }
+}

@@ -1,0 +1,14 @@
+---
+description: Enforce FOPA (Function-Oriented Programming Architecture) across TypeScript files
+globs: ["src/**/*.ts", "src/**/*.tsx"]
+alwaysApply: true
+---
+
+# FOPA Rules (Cursor)
+
+- Never use `class` or `this` anywhere in `src/`.
+- Inject dependencies via closure factories: `export const createX = (deps: XDeps) => ({ ... })`.
+- Return `Result<T, E>` (`ok` / `err` from `fopa`) for expected domain failures instead of throwing.
+- Keep features isolated under `src/features/<feature>/` (`types.ts`, `factory.ts`, `index.ts`, `factory.test.ts`).
+- Only import another feature via its public `index.ts` or `types.ts`.
+- Write unit tests by passing plain in-memory fake dependencies directly into the factory.
