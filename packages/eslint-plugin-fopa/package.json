@@ -1,6 +1,6 @@
 {
   "name": "@fabrizhioa/eslint-plugin-fopa",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "ESLint 9 plugin enforcing Function-Oriented Programming Architecture (no classes, no this, feature isolation).",
   "license": "MIT",
   "type": "module",

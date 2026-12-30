@@ -1,6 +1,6 @@
 {
   "name": "@fabrizhioa/fopa",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Zero-dependency core primitives for Function-Oriented Programming Architecture (Result, DomainError, functional pipelines).",
   "license": "MIT",
   "type": "module",
@@ -14,7 +14,8 @@
   },
   "files": [
     "dist",
-    "src"
+    "src",
+    "README.md"
   ],
   "keywords": [
     "fopa",

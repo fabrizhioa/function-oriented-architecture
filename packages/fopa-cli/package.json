@@ -1,6 +1,6 @@
 {
   "name": "@fabrizhioa/fopa-cli",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "CLI for Function-Oriented Programming Architecture: scaffold features, install AI-Native rules, and audit codebases.",
   "license": "MIT",
   "type": "module",
@@ -18,7 +18,8 @@
   },
   "files": [
     "dist",
-    "src"
+    "src",
+    "README.md"
   ],
   "keywords": [
     "fopa",

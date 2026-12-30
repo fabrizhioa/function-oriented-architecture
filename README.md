@@ -3,23 +3,53 @@
 **The pragmatic TypeScript architecture for Serverless, Edge, React Server Actions, and AI coding agents: Zero classes, zero `this`, zero mocks.**
 
 [![CI](https://github.com/fabrizhioa/function-oriented-architecture/actions/workflows/ci.yml/badge.svg)](https://github.com/fabrizhioa/function-oriented-architecture/actions/workflows/ci.yml)
+[![npm: @fabrizhioa/fopa](https://img.shields.io/npm/v/@fabrizhioa/fopa?label=%40fabrizhioa%2Ffopa&color=16a34a)](https://www.npmjs.com/package/@fabrizhioa/fopa)
+[![npm: @fabrizhioa/eslint-plugin-fopa](https://img.shields.io/npm/v/@fabrizhioa/eslint-plugin-fopa?label=eslint-plugin-fopa&color=16a34a)](https://www.npmjs.com/package/@fabrizhioa/eslint-plugin-fopa)
+[![npm: @fabrizhioa/fopa-cli](https://img.shields.io/npm/v/@fabrizhioa/fopa-cli?label=fopa-cli&color=16a34a)](https://www.npmjs.com/package/@fabrizhioa/fopa-cli)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](./LICENSE)
-[![Runtime: Bun](https://img.shields.io/badge/Runtime-Bun-black.svg)](https://bun.sh)
 
 > [Leer en Español (README.es.md)](./README.es.md)
 
 ---
 
-## Why FOPA?
+## Install in 10 Seconds
 
-For years, JavaScript and TypeScript backends forced legacy OOP patterns (`class`, `this`, decorators, heavy DI containers) into a language whose superpower is **first-class functions and closures**.
+```bash
+# 1. Core Result<T, E> & DomainError primitives (~1.2 KB, zero deps)
+npm install @fabrizhioa/fopa
 
-FOPA replaces OOP ceremony with a clean, **lint-enforced** standard built on 4 pillars:
+# 2. Enforce FOPA automatically with ESLint 9
+npm install -D @fabrizhioa/eslint-plugin-fopa
 
-1. **Closure Injection (Zero `class`, Zero `this`):** Dependencies are passed as plain function arguments — no constructors, no DI containers, no reflection.
+# 3. Scaffold features + AI coding agent rules (AGENTS.md, CLAUDE.md, Cursor)
+npx @fabrizhioa/fopa-cli init --ai
+npx @fabrizhioa/fopa-cli add feature billing
+npx @fabrizhioa/fopa-cli doctor src
+```
+
+*(Works with `npm`, `pnpm`, `yarn`, and `bun` / `bunx`.)*
+
+---
+
+## Architecture at a Glance
+
+```mermaid
+flowchart LR
+    UI["App / HTTP / Server Actions"] --> FEAT_A["features/billing/index.ts"]
+    UI --> FEAT_B["features/subscriptions/index.ts"]
+    FEAT_A -->|"types + injected port only"| FEAT_B
+    FEAT_A --> CORE["core/db.ts (withTransaction)"]
+    FEAT_B --> CORE
+    FEAT_A --> FOPA["@fabrizhioa/fopa (Result<T, E>)"]
+    FEAT_B --> FOPA
+```
+
+FOPA replaces legacy OOP ceremony (`class`, `this`, decorators, DI containers) with a **lint-enforced** standard built on 4 pillars:
+
+1. **Closure Injection (Zero `class`, Zero `this`):** Dependencies enter as plain function arguments — no constructors, no DI containers, no reflection.
 2. **Explicit `Result<T, E>` Errors:** Expected domain failures are typed return values (`ok` / `err`), never hidden `throw` statements.
-3. **Feature-Based Isolation:** Each domain lives in `src/features/<name>/` and exposes a single public `index.ts`.
-4. **Zero-Mock Testing & AI-Native Structure:** Unit tests pass plain in-memory fakes directly into factories — and AI coding agents (`AGENTS.md`, `CLAUDE.md`, Cursor rules) generate compliant code on the first try.
+3. **Feature-Based Isolation:** Each domain lives in `src/features/<name>/` and exposes only its public `index.ts`.
+4. **Zero-Mock Testing & AI-Native Rules:** Unit tests pass plain in-memory fakes directly into factories, and `ai-rules/` (`AGENTS.md`, `CLAUDE.md`, Cursor `.mdc`, `SKILL.md`) keeps AI coding agents 100% compliant.
 
 ---
 
@@ -46,19 +76,46 @@ export const createSubscriptionActions = (deps: SubscriptionDeps) => {
     if (days <= 0) {
       return err(createDomainError("INVALID_DAYS", "Days must be positive"));
     }
-    const updated = deps.repo.extend(userId, days);
-    return ok(updated);
+    return ok(deps.repo.extend(userId, days));
   };
 
   return Object.freeze({ extend });
 };
 ```
 
+### ✅ Zero-Mock Unit Test (Runs in < 1 ms)
+```ts
+test("extends subscription without mocks or DI containers", () => {
+  const store = new Map();
+  const subs = createSubscriptionActions({
+    repo: {
+      findByUserId: (id) => store.get(id) ?? null,
+      upsert: (sub) => store.set(sub.userId, sub),
+    },
+    generateId: () => "sub_1",
+    now: () => new Date("2026-01-01T00:00:00.000Z"),
+  });
+
+  const res = subs.activateOrExtend({ userId: "u1", plan: "pro", days: 30 });
+  expect(res.ok).toBe(true);
+});
+```
+
 ---
 
-## Quick Start (Runs in < 2 Seconds)
+## Packages & Runnable Example
 
-Clone this repository and run the entire monorepo — core library, ESLint plugin, CLI, and the **Hono + Bun SQLite** reference app with 3 domain features (`users`, `subscriptions`, `billing`):
+| Package / Folder | Description |
+|---|---|
+| [`@fabrizhioa/fopa`](./packages/fopa) | Zero-dependency core primitives: `Result<T, E>`, `ok`, `err`, `map`, `flatMap`, `match`, `tryAsync`, `createDomainError`. |
+| [`@fabrizhioa/eslint-plugin-fopa`](./packages/eslint-plugin-fopa) | ESLint 9 flat-config plugin enforcing `fopa/no-classes`, `fopa/no-this`, and `fopa/no-cross-feature-imports`. |
+| [`@fabrizhioa/fopa-cli`](./packages/fopa-cli) | CLI to scaffold features (`add feature`), install AI rules (`init --ai`), and audit repos (`doctor`). |
+| [`ai-rules/`](./ai-rules) | Ready-to-use AI-Native rules: `AGENTS.md`, `CLAUDE.md`, Cursor `.mdc`, and `SKILL.md`. |
+| [`examples/hono-bun-sqlite`](./examples/hono-bun-sqlite) | Full runnable API (Bun + Hono + Zod + `bun:sqlite`) with `users`, `subscriptions`, transactional `billing`, and 0-mock tests. |
+
+---
+
+## Run the Reference App Locally (< 2 Seconds)
 
 ```bash
 git clone https://github.com/fabrizhioa/function-oriented-architecture.git
@@ -67,39 +124,7 @@ bun install
 bun test
 bun run lint
 bun run typecheck
-```
-
-Run the reference HTTP API locally:
-
-```bash
 bun run dev:example
-```
-
----
-
-## What's Inside This Monorepo
-
-| Path | Description |
-|---|---|
-| [`packages/fopa`](./packages/fopa) | Zero-dependency core primitives: `Result<T, E>`, `ok`, `err`, `map`, `flatMap`, `match`, `tryAsync`, `createDomainError`. |
-| [`packages/eslint-plugin-fopa`](./packages/eslint-plugin-fopa) | ESLint 9 flat-config plugin enforcing `fopa/no-classes`, `fopa/no-this`, and `fopa/no-cross-feature-imports`. |
-| [`packages/fopa-cli`](./packages/fopa-cli) | CLI to scaffold features (`fopa add feature billing`), install AI rules (`fopa init --ai`), and audit codebases (`fopa doctor`). |
-| [`ai-rules/`](./ai-rules) | Ready-to-use AI-Native rules: `AGENTS.md`, `CLAUDE.md`, Cursor `.mdc`, and `SKILL.md`. |
-| [`examples/hono-bun-sqlite`](./examples/hono-bun-sqlite) | Full runnable app (Bun + Hono + Zod + `bun:sqlite`) with `users`, `subscriptions`, `billing`, transactions, and zero-mock tests. |
-
----
-
-## CLI Usage
-
-```bash
-# Scaffold FOPA directories + AI coding agent rules (AGENTS.md, CLAUDE.md, Cursor)
-bun run fopa init --ai
-
-# Generate a new domain feature (types.ts, factory.ts, index.ts, factory.test.ts)
-bun run fopa add feature invoices
-
-# Audit any directory for forbidden `class` or `this` usage
-bun run fopa doctor examples/hono-bun-sqlite/src
 ```
 
 ---
@@ -114,11 +139,6 @@ export default [
   fopa.configs.recommended,
 ];
 ```
-
-Rules enabled by default:
-- `fopa/no-classes` — blocks `class` declarations and expressions
-- `fopa/no-this` — blocks `this` expressions
-- `fopa/no-cross-feature-imports` — blocks importing internal files from another feature
 
 ---
 
