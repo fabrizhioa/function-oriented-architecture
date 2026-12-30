@@ -36,8 +36,6 @@ FOPA reemplaza la burocracia OOP por un estándar limpio y **verificado por lint
   <img src="./assets/fopa-demo.svg" alt="Demo animado de FOPA CLI y tests sin mocks" width="100%" />
 </p>
 
-> 🎬 **Video de Lanzamiento 1080p (MP4):** [Ver / Descargar `assets/fopa-demo.mp4`](./assets/fopa-demo.mp4) (listo para X, LinkedIn y Reddit)
-
 ## Inicio Rápido (< 2 segundos)
 
 ```bash
