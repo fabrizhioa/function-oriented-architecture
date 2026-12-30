@@ -4,15 +4,17 @@
   "description": "Zero-dependency core primitives for Function-Oriented Programming Architecture (Result, DomainError, functional pipelines).",
   "license": "MIT",
   "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
   "exports": {
     ".": {
-      "types": "./src/index.ts",
-      "default": "./src/index.ts"
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
     }
   },
   "files": [
-    "src",
-    "README.md"
+    "dist",
+    "src"
   ],
   "keywords": [
     "fopa",
@@ -29,6 +31,7 @@
     "directory": "packages/fopa"
   },
   "scripts": {
+    "build": "bun build src/index.ts --outdir dist --format esm --target browser && tsc -p tsconfig.build.json",
     "typecheck": "tsc --noEmit",
     "test": "bun test"
   }

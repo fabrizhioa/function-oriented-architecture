@@ -5,17 +5,20 @@
   "license": "MIT",
   "type": "module",
   "bin": {
-    "fopa": "./src/bin.ts"
+    "fopa": "./dist/bin.js",
+    "fopa-cli": "./dist/bin.js"
   },
+  "main": "./dist/cli.js",
+  "types": "./dist/cli.d.ts",
   "exports": {
     ".": {
-      "types": "./src/cli.ts",
-      "default": "./src/cli.ts"
+      "types": "./dist/cli.d.ts",
+      "default": "./dist/cli.js"
     }
   },
   "files": [
-    "src",
-    "README.md"
+    "dist",
+    "src"
   ],
   "keywords": [
     "fopa",
@@ -31,6 +34,7 @@
     "directory": "packages/fopa-cli"
   },
   "scripts": {
+    "build": "bun build src/bin.ts src/cli.ts --outdir dist --format esm --target node && tsc -p tsconfig.build.json",
     "typecheck": "tsc --noEmit",
     "test": "bun test"
   }
