@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="./assets/fopa-banner.jpg" alt="FOPA — Function-Oriented Programming Architecture" width="100%" />
+</p>
+
 # FOPA — Function-Oriented Programming Architecture
 
 **The pragmatic TypeScript architecture for Serverless, Edge, React Server Actions, and AI coding agents: Zero classes, zero `this`, zero mocks.**
@@ -54,6 +58,10 @@ FOPA replaces legacy OOP ceremony (`class`, `this`, decorators, DI containers) w
 ---
 
 ## OOP vs FOPA
+
+<p align="center">
+  <img src="./assets/fopa-vs-oop.jpg" alt="Legacy OOP vs FOPA Architecture Comparison" width="100%" />
+</p>
 
 ### ❌ Legacy OOP
 ```ts

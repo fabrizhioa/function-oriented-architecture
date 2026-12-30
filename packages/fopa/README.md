@@ -1,3 +1,5 @@
+![FOPA — Function-Oriented Programming Architecture](https://raw.githubusercontent.com/fabrizhioa/function-oriented-architecture/main/assets/fopa-banner.jpg)
+
 # @fabrizhioa/fopa
 
 **Zero-dependency core primitives for FOPA (Function-Oriented Programming Architecture): `Result<T, E>` and immutable `DomainError`.**

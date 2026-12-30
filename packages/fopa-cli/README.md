@@ -1,3 +1,5 @@
+![FOPA — Function-Oriented Programming Architecture](https://raw.githubusercontent.com/fabrizhioa/function-oriented-architecture/main/assets/fopa-banner.jpg)
+
 # @fabrizhioa/fopa-cli
 
 **CLI for FOPA (Function-Oriented Programming Architecture): scaffold isolated features, install AI coding agent rules, and audit codebases for `class` / `this`.**

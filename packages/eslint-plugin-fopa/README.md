@@ -1,3 +1,5 @@
+![FOPA — Function-Oriented Programming Architecture](https://raw.githubusercontent.com/fabrizhioa/function-oriented-architecture/main/assets/fopa-banner.jpg)
+
 # @fabrizhioa/eslint-plugin-fopa
 
 **ESLint 9 flat-config plugin enforcing FOPA (Function-Oriented Programming Architecture): zero classes, zero `this`, and strict feature isolation.**
