@@ -7,6 +7,7 @@
     "examples/*"
   ],
   "scripts": {
+    "build": "bun --filter '@fabrizhioa/fopa' build && bun --filter '@fabrizhioa/fopa-cli' build",
     "test": "bun test",
     "lint": "eslint .",
     "typecheck": "bun --filter '*' typecheck",
