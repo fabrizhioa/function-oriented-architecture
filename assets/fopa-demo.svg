@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 460" width="920" height="460" role="img" aria-label="FOPA Interactive CLI & Zero-Mock Testing Demo">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#090A0D" />
+      <stop offset="100%" stop-color="#11131A" />
+    </linearGradient>
+    <linearGradient id="glowLine" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#16a34a" stop-opacity="0" />
+      <stop offset="50%" stop-color="#22c55e" stop-opacity="0.9" />
+      <stop offset="100%" stop-color="#16a34a" stop-opacity="0" />
+    </linearGradient>
+    <style>
+      .mono { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+      .sans { font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif; }
+      .muted { fill: #8E92A4; }
+      .white { fill: #F4F4F6; }
+      .green { fill: #22c55e; }
+      .emerald { fill: #4ade80; }
+      .cyan { fill: #38bdf8; }
+      .dim { fill: #52576B; }
+
+      .step { opacity: 0; animation-duration: 14s; animation-iteration-count: infinite; animation-timing-function: ease-out; }
+      .s1 { animation-name: show1; }
+      .s2 { animation-name: show2; }
+      .s3 { animation-name: show3; }
+      .s4 { animation-name: show4; }
+      .s5 { animation-name: show5; }
+      .s6 { animation-name: show6; }
+      .s7 { animation-name: show7; }
+      .s8 { animation-name: show8; }
+      .cursor { animation: blink 1s step-end infinite; }
+
+      @keyframes show1 { 0%, 2% { opacity: 0; } 5%, 94% { opacity: 1; } 98%, 100% { opacity: 0; } }
+      @keyframes show2 { 0%, 10% { opacity: 0; } 13%, 94% { opacity: 1; } 98%, 100% { opacity: 0; } }
+      @keyframes show3 { 0%, 24% { opacity: 0; } 27%, 94% { opacity: 1; } 98%, 100% { opacity: 0; } }
+      @keyframes show4 { 0%, 34% { opacity: 0; } 37%, 94% { opacity: 1; } 98%, 100% { opacity: 0; } }
+      @keyframes show5 { 0%, 48% { opacity: 0; } 51%, 94% { opacity: 1; } 98%, 100% { opacity: 0; } }
+      @keyframes show6 { 0%, 58% { opacity: 0; } 61%, 94% { opacity: 1; } 98%, 100% { opacity: 0; } }
+      @keyframes show7 { 0%, 70% { opacity: 0; } 73%, 94% { opacity: 1; } 98%, 100% { opacity: 0; } }
+      @keyframes show8 { 0%, 80% { opacity: 0; } 83%, 94% { opacity: 1; } 98%, 100% { opacity: 0; } }
+      @keyframes blink { 0%, 50% { opacity: 1; } 51%, 100% { opacity: 0; } }
+    </style>
+  </defs>
+
+  <!-- Outer Window -->
+  <rect x="8" y="8" width="904" height="444" rx="18" fill="url(#bgGrad)" stroke="#262A36" stroke-width="1.5" />
+  <rect x="8" y="48" width="904" height="1" fill="#262A36" />
+  <rect x="160" y="8" width="600" height="2" fill="url(#glowLine)" />
+
+  <!-- Window Controls & Title -->
+  <circle cx="34" cy="28" r="6" fill="#EF4444" opacity="0.85" />
+  <circle cx="54" cy="28" r="6" fill="#F59E0B" opacity="0.85" />
+  <circle cx="74" cy="28" r="6" fill="#22C55E" opacity="0.85" />
+  <text x="460" y="32" text-anchor="middle" class="mono muted" font-size="12">fopa — zero classes · zero this · zero mocks</text>
+
+  <!-- Step 1: init --ai -->
+  <g class="step s1">
+    <text x="32" y="84" class="mono green" font-size="14" font-weight="700">$</text>
+    <text x="50" y="84" class="mono white" font-size="14">bunx @fabrizhioa/fopa-cli init --ai</text>
+  </g>
+  <g class="step s2">
+    <text x="50" y="108" class="mono emerald" font-size="13">✓ Initialized FOPA directories: src/features, src/core, src/shared</text>
+    <text x="50" y="128" class="mono cyan" font-size="13">✓ Installed AI rules: AGENTS.md, CLAUDE.md, .cursor/rules/fopa.mdc</text>
+  </g>
+
+  <!-- Step 2: add feature billing -->
+  <g class="step s3">
+    <text x="32" y="166" class="mono green" font-size="14" font-weight="700">$</text>
+    <text x="50" y="166" class="mono white" font-size="14">bunx @fabrizhioa/fopa-cli add feature billing</text>
+  </g>
+  <g class="step s4">
+    <text x="50" y="190" class="mono emerald" font-size="13">✓ Created feature 'billing':</text>
+    <text x="66" y="210" class="mono muted" font-size="12.5">src/features/billing/types.ts        src/features/billing/factory.ts</text>
+    <text x="66" y="228" class="mono muted" font-size="12.5">src/features/billing/index.ts        src/features/billing/factory.test.ts</text>
+  </g>
+
+  <!-- Step 3: doctor -->
+  <g class="step s5">
+    <text x="32" y="266" class="mono green" font-size="14" font-weight="700">$</text>
+    <text x="50" y="266" class="mono white" font-size="14">bunx @fabrizhioa/fopa-cli doctor src</text>
+  </g>
+  <g class="step s6">
+    <text x="50" y="290" class="mono emerald" font-size="13">✓ FOPA Doctor: 0 violations found. Zero classes, zero `this`.</text>
+  </g>
+
+  <!-- Step 4: bun test -->
+  <g class="step s7">
+    <text x="32" y="328" class="mono green" font-size="14" font-weight="700">$</text>
+    <text x="50" y="328" class="mono white" font-size="14">bun test</text>
+  </g>
+  <g class="step s8">
+    <text x="50" y="352" class="mono emerald" font-size="13">✓ billing feature &gt; creates invoice and activates subscription [0.21ms]</text>
+    <text x="50" y="372" class="mono emerald" font-size="13">✓ users feature   &gt; registers user and blocks duplicate emails [0.25ms]</text>
+    <rect x="32" y="394" width="856" height="40" rx="10" fill="#102418" stroke="#16a34a" stroke-opacity="0.55" stroke-width="1" />
+    <text x="52" y="419" class="mono emerald" font-size="13" font-weight="700">21 pass · 0 fail · 0 mocks · 204ms</text>
+    <text x="868" y="419" text-anchor="end" class="sans white" font-size="12" font-weight="600">npm i @fabrizhioa/fopa</text>
+  </g>
+
+  <!-- Blinking prompt cursor -->
+  <rect x="868" y="71" width="8" height="16" rx="1" fill="#22c55e" class="cursor" opacity="0.7" />
+</svg>

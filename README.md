@@ -16,6 +16,12 @@
 
 ---
 
+## Live Workflow Demo
+
+<p align="center">
+  <img src="./assets/fopa-demo.svg" alt="FOPA CLI and Zero-Mock Testing Live Demo" width="100%" />
+</p>
+
 ## Install in 10 Seconds
 
 ```bash
