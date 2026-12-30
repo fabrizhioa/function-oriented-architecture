@@ -1,4 +1,4 @@
-![FOPA — Function-Oriented Programming Architecture](https://raw.githubusercontent.com/fabrizhioa/function-oriented-architecture/main/assets/fopa-banner.jpg)
+![FOPA v1.0 — Stop writing classes in TypeScript](https://raw.githubusercontent.com/fabrizhioa/function-oriented-architecture/main/assets/fopa-x-launch.jpg)
 
 # @fabrizhioa/fopa
 

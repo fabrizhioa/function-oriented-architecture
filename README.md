@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./assets/fopa-banner.jpg" alt="FOPA — Function-Oriented Programming Architecture" width="100%" />
+  <img src="./assets/fopa-x-launch.jpg" alt="FOPA v1.0 — Stop writing classes in TypeScript" width="100%" />
 </p>
 
 # FOPA — Function-Oriented Programming Architecture
@@ -68,7 +68,7 @@ FOPA replaces legacy OOP ceremony (`class`, `this`, decorators, DI containers) w
 ## OOP vs FOPA
 
 <p align="center">
-  <img src="./assets/fopa-vs-oop.jpg" alt="Legacy OOP vs FOPA Architecture Comparison" width="100%" />
+  <img src="./assets/fopa-x-flow.jpg" alt="How FOPA Works — 4-Step Architecture" width="100%" />
 </p>
 
 ### ❌ Legacy OOP

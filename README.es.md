@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./assets/fopa-banner.jpg" alt="FOPA — Arquitectura Orientada a Funciones" width="100%" />
+  <img src="./assets/fopa-x-launch.jpg" alt="FOPA v1.0 — Arquitectura Orientada a Funciones en TypeScript" width="100%" />
 </p>
 
 # FOPA — Arquitectura Orientada a Funciones (Function-Oriented Programming Architecture)
@@ -16,7 +16,7 @@
 ## ¿Por qué FOPA?
 
 <p align="center">
-  <img src="./assets/fopa-vs-oop.jpg" alt="Comparativa Legacy OOP vs FOPA" width="100%" />
+  <img src="./assets/fopa-x-flow.jpg" alt="Cómo funciona FOPA en 4 pasos" width="100%" />
 </p>
 
 Durante años se forzó la Programación Orientada a Objetos (`class`, `this`, decoradores, contenedores DI pesados) dentro de JavaScript y TypeScript, desperdiciando su mayor fortaleza: **funciones de primera clase y closures**.
