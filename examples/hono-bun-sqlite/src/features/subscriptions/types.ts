@@ -1,4 +1,4 @@
-import type { DomainError } from "fopa";
+import type { DomainError } from "@fabrizhioa/fopa";
 
 export type PlanTier = "starter" | "pro" | "enterprise";
 export type SubscriptionStatus = "active" | "canceled";

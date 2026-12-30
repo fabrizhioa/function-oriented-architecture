@@ -1,4 +1,4 @@
-import { createDomainError, err, ok, type Result } from "fopa";
+import { createDomainError, err, ok, type Result } from "@fabrizhioa/fopa";
 import { z } from "zod";
 import type { CreateUserInput, User, UserDeps, UserError } from "./types";
 

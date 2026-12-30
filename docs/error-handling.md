@@ -7,7 +7,7 @@ FOPA models every expected domain failure as a **value** using `Result<T, E>` an
 ## Pattern
 
 ```ts
-import { createDomainError, err, ok, type DomainError, type Result } from "fopa";
+import { createDomainError, err, ok, type DomainError, type Result } from "@fabrizhioa/fopa";
 
 export type UserError =
   | DomainError<"INVALID_USER_INPUT">
@@ -36,7 +36,7 @@ export const createUserActions = (deps: UserDeps) => {
 Wrap third-party SDKs or network calls at the boundary with `tryAsync` / `trySync`:
 
 ```ts
-import { createDomainError, tryAsync } from "fopa";
+import { createDomainError, tryAsync } from "@fabrizhioa/fopa";
 
 const chargeResult = await tryAsync(
   () => stripe.paymentIntents.create({ amount: 3000, currency: "usd" }),

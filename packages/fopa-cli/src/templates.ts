@@ -7,7 +7,7 @@ const toPascalCase = (value: string): string =>
 
 export const renderFeatureTypes = (featureName: string): string => {
   const pascal = toPascalCase(featureName);
-  return `import type { DomainError } from "fopa";
+  return `import type { DomainError } from "@fabrizhioa/fopa";
 
 export type ${pascal}Record = Readonly<{
   id: string;
@@ -34,7 +34,7 @@ export type ${pascal}Deps = Readonly<{
 export const renderFeatureFactory = (featureName: string): string => {
   const pascal = toPascalCase(featureName);
   const notFoundCode = `${featureName.toUpperCase().replace(/-/g, "_")}_NOT_FOUND`;
-  return `import { createDomainError, err, ok, type Result } from "fopa";
+  return `import { createDomainError, err, ok, type Result } from "@fabrizhioa/fopa";
 import type { ${pascal}Deps, ${pascal}Error, ${pascal}Record } from "./types";
 
 export const create${pascal}Actions = (deps: ${pascal}Deps) => {

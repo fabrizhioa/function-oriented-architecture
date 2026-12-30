@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { ok } from "fopa";
+import { ok } from "@fabrizhioa/fopa";
 import { createBillingActions } from "./factory";
 import type { Invoice, InvoiceRepository } from "./types";
 

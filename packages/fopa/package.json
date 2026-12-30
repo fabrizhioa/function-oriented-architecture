@@ -1,5 +1,5 @@
 {
-  "name": "fopa",
+  "name": "@fabrizhioa/fopa",
   "version": "1.0.0",
   "description": "Zero-dependency core primitives for Function-Oriented Programming Architecture (Result, DomainError, functional pipelines).",
   "license": "MIT",
@@ -27,7 +27,7 @@
   ],
   "repository": {
     "type": "git",
-    "url": "https://github.com/fabrizhioa/function-oriented-architecture.git",
+    "url": "git+https://github.com/fabrizhioa/function-oriented-architecture.git",
     "directory": "packages/fopa"
   },
   "scripts": {

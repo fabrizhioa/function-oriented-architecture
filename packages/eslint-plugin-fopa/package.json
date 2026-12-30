@@ -1,5 +1,5 @@
 {
-  "name": "eslint-plugin-fopa",
+  "name": "@fabrizhioa/eslint-plugin-fopa",
   "version": "1.0.0",
   "description": "ESLint 9 plugin enforcing Function-Oriented Programming Architecture (no classes, no this, feature isolation).",
   "license": "MIT",
@@ -27,7 +27,7 @@
   ],
   "repository": {
     "type": "git",
-    "url": "https://github.com/fabrizhioa/function-oriented-architecture.git",
+    "url": "git+https://github.com/fabrizhioa/function-oriented-architecture.git",
     "directory": "packages/eslint-plugin-fopa"
   },
   "scripts": {

@@ -1,4 +1,4 @@
-import type { DomainError, Result } from "fopa";
+import type { DomainError, Result } from "@fabrizhioa/fopa";
 import type {
   PlanTier,
   Subscription,

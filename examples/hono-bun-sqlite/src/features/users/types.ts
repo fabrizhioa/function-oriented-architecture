@@ -1,4 +1,4 @@
-import type { DomainError } from "fopa";
+import type { DomainError } from "@fabrizhioa/fopa";
 
 export type User = Readonly<{
   id: string;

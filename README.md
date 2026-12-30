@@ -39,7 +39,7 @@ export class SubscriptionManager {
 
 ### ✅ FOPA
 ```ts
-import { createDomainError, err, ok, type Result } from "fopa";
+import { createDomainError, err, ok, type Result } from "@fabrizhioa/fopa";
 
 export const createSubscriptionActions = (deps: SubscriptionDeps) => {
   const extend = (userId: string, days: number): Result<Subscription, SubscriptionError> => {
@@ -108,7 +108,7 @@ bun run fopa doctor examples/hono-bun-sqlite/src
 
 ```js
 // eslint.config.mjs
-import fopa from "eslint-plugin-fopa";
+import fopa from "@fabrizhioa/eslint-plugin-fopa";
 
 export default [
   fopa.configs.recommended,
