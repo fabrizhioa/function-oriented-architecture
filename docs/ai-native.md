@@ -16,7 +16,7 @@ Modern teams ship with AI coding agents (Antigravity, Cursor, Claude Code, Codex
 Run inside any TypeScript project:
 
 ```bash
-bunx fopa-cli init --ai
+bunx @fabrizhioa/fopa-cli init --ai
 ```
 
 Or copy the files directly from [`ai-rules/`](../ai-rules/):
