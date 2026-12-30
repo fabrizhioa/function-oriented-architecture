@@ -22,6 +22,8 @@
   <img src="./assets/fopa-demo.svg" alt="FOPA CLI and Zero-Mock Testing Live Demo" width="100%" />
 </p>
 
+> 🎬 **1080p Launch Video (MP4):** [Download / Watch `assets/fopa-demo.mp4`](./assets/fopa-demo.mp4) (ready for X, LinkedIn, and Reddit)
+
 ## Install in 10 Seconds
 
 ```bash
